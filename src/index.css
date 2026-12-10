@@ -806,14 +806,65 @@ body {
     transform: translateY(-3px) scale(1.02);
   }
 
-  /* testimonials */
+  /* testimonials — centered quote card in system tokens */
+  .testi-shell {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-dark);
+    border-radius: 20px;
+    padding: 38px 44px 26px;
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgb(var(--blue-rgb) / 0.14), transparent 65%),
+      var(--surface);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .testi-quote-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 18px;
+    border-radius: 13px;
+    border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+    background: rgb(var(--blue-rgb) / 0.1);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .testi-nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-dark);
+    background: var(--chrome);
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .testi-nav:hover {
+    color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 50%, transparent);
+    transform: translateY(-1px);
+  }
   .testi-dot {
     width: 7px;
     height: 7px;
+    border: none;
+    padding: 0;
     border-radius: 50%;
     background: var(--border-dark);
     cursor: pointer;
-    transition: 0.2s;
+    transition:
+      width 0.25s ease,
+      background 0.2s ease;
   }
   .testi-dot.active {
     background: var(--cyan);
@@ -886,6 +937,9 @@ body {
   .cert-row {
     padding: 16px;
     gap: 12px;
+  }
+  .testi-shell {
+    padding: 28px 20px 22px;
   }
   .manifest-bar {
     padding: 10px 14px;
