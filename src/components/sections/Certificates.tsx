@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { FiArrowLeft, FiArrowRight, FiExternalLink, FiEye } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiCheck, FiExternalLink, FiEye } from 'react-icons/fi';
 import Reveal from '../common/Reveal';
 import Container from '../common/Container';
 import SectionTitle from '../common/SectionTitle';
 import CertificateModal from './CertificateModal';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/Button';
-import { Separator } from '@/components/ui/separator';
 import { certificates, type Certificate } from '@/data/certificates';
 
 const PER_PAGE = 5;
@@ -37,40 +36,47 @@ export default function Certificates() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="manifest mt-14">
-            <div className="manifest-bar font-mono text-[12.5px]">
-              <span className="text-dim">
+          <div className="mt-14">
+            <div className="text-dim mb-4 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[12.5px]">
+              <span>
                 <span className="text-success">✓</span> {certificates.length} credentials verified
               </span>
-              <span className="text-dim">credentials.lock</span>
+              <span>credentials.lock</span>
             </div>
-            <Separator />
 
-            {visible.map((cert, i) => (
-              <div key={cert.slug}>
-                <div className="cert-item">
-                  <div className="cert-check">✓</div>
+            <ul className="flex flex-col gap-3">
+              {visible.map((cert) => (
+                <li key={cert.slug} className="cert-row">
+                  <span className="cert-row-icon" aria-hidden>
+                    <FiCheck size={17} strokeWidth={2.5} />
+                  </span>
+
                   <div className="min-w-0 flex-1">
-                    <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                      <span className="cert-name">
-                        {cert.slug}
-                        <span className="at">@</span>
-                        <span className="ver">{cert.version}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                      <h3 className="font-display text-[15.5px] font-semibold leading-snug tracking-tight">
+                        {cert.slug.trim()}
+                      </h3>
+                      <Badge variant="verified" className="shrink-0">
+                        ✓ VERIFIED
+                      </Badge>
+                    </div>
+
+                    <p className="text-dim mt-1.5 text-[13.5px] leading-relaxed">
+                      Issued by <span className="font-medium text-cyan">{cert.issuer}</span>
+                    </p>
+
+                    <div className="text-dim mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px]">
+                      <span>
+                        {cert.version}
+                        {cert.credentialId && ` · ID ${cert.credentialId}`}
                       </span>
-                      <Badge variant="verified">VERIFIED</Badge>
-                    </div>
-                    <div className="text-dim mb-2 text-[13.5px]">
-                      Issued by <b className="font-medium text-cyan">{cert.issuer}</b>
-                    </div>
-                    <div className="text-dim flex items-center gap-4 font-mono text-[12px]">
-                      {cert.credentialId && <span>ID: {cert.credentialId}</span>}
                       {cert.image && (
                         <button
                           type="button"
                           onClick={() => setSelected(cert)}
-                          className="cert-foot flex items-center gap-1.5 font-semibold"
+                          className="cert-row-link flex items-center gap-1.5 font-semibold"
                         >
-                          <FiEye size={12} /> view certificate
+                          <FiEye size={13} /> view certificate
                         </button>
                       )}
                       {cert.credentialUrl && (
@@ -78,20 +84,19 @@ export default function Certificates() {
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="cert-foot flex items-center gap-1.5 font-semibold"
+                          className="cert-row-link flex items-center gap-1.5 font-semibold"
                         >
-                          <FiExternalLink size={12} /> view credential
+                          <FiExternalLink size={13} /> view credential
                         </a>
                       )}
                     </div>
                   </div>
-                </div>
-                {i < visible.length - 1 && <Separator />}
-              </div>
-            ))}
+                </li>
+              ))}
+            </ul>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between px-6 py-4">
+              <div className="flex items-center justify-between px-1 pt-5">
                 <span className="text-dim font-mono text-[12.5px]">
                   page {page} / {totalPages}
                 </span>

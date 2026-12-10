@@ -581,54 +581,53 @@ body {
     border-bottom: 1px solid var(--border-dark);
     background: var(--chrome);
   }
-  .cert-item {
+
+  /* certificates — improved list rows in system tokens */
+  .cert-row {
     display: flex;
     align-items: flex-start;
-    gap: 18px;
-    padding: 22px 24px;
-    transition: 0.25s;
+    gap: 16px;
+    padding: 20px 22px;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    background: var(--surface);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
   }
-  .cert-item:hover {
-    background: rgba(59, 130, 246, 0.06);
+  .cert-row:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+    box-shadow: 0 16px 32px -18px rgb(var(--blue-rgb) / 0.4);
   }
-  .cert-check {
+  .cert-row-icon {
     flex-shrink: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.35);
-    color: var(--green);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    margin-top: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
-    margin-top: 2px;
+    background: rgb(var(--green-rgb) / 0.12);
+    border: 1px solid rgb(var(--green-rgb) / 0.35);
+    color: var(--green);
   }
-  .cert-name {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .cert-name .at {
+  .cert-row-link {
     color: var(--text-dim);
-    font-weight: 400;
-  }
-  .cert-name .ver {
-    color: var(--amber);
-  }
-  .cert-foot a:hover,
-  .cert-foot button:hover {
-    color: var(--cyan);
-  }
-  .cert-foot button {
-    border: none;
     background: none;
+    border: none;
     padding: 0;
     cursor: pointer;
-    color: inherit;
+    font-family: inherit;
+    transition: color 0.2s ease;
+  }
+  .cert-row-link:hover {
+    color: var(--cyan);
   }
 
   /* project cards — large preview with an overlapping info panel */
@@ -884,8 +883,8 @@ body {
   .skill-card {
     padding: 18px;
   }
-  .cert-item {
-    padding: 18px 16px;
+  .cert-row {
+    padding: 16px;
     gap: 12px;
   }
   .manifest-bar {
