@@ -648,28 +648,45 @@ body {
     color: var(--cyan);
   }
 
-  /* services */
-  .scard {
-    border: 1px solid var(--border-dark);
-    border-radius: 14px;
-    padding: 26px 22px;
-    background: var(--surface);
+  /* services — dark blue-glow cards with outlined device illustrations */
+  .svc-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+    border-radius: 20px;
+    padding: 30px 28px 32px;
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgb(var(--blue-rgb) / 0.16), transparent 65%),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-elev) 82%, transparent), var(--surface));
     box-shadow: var(--shadow-card);
-    transition: 0.3s;
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
   }
-  .scard:hover {
-    transform: translateY(-5px);
-    border-color: rgba(59, 130, 246, 0.4);
+  .svc-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+    box-shadow: 0 24px 44px -20px rgb(var(--blue-rgb) / 0.45);
   }
-  .scard .icn {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
+  .svc-art {
     display: flex;
-    align-items: center;
     justify-content: center;
-    color: white;
+    padding: 10px 4px 4px;
+    color: var(--blue);
+    opacity: 0.85;
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .svc-art svg {
+    stroke: currentColor;
+    stroke-width: 2.5;
+    fill: rgb(var(--blue-rgb) / 0.07);
+  }
+  .svc-card:hover .svc-art {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
   }
 
   /* testimonials */
