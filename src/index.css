@@ -518,22 +518,36 @@ body {
     }
   }
 
+  /* skills marquee — pill strip in system tokens, fading edges, pauses on hover */
   .marquee-wrap {
-    border-top: 1px solid var(--border-dark);
-    border-bottom: 1px solid var(--border-dark);
-    padding: 18px 0;
+    border: 1px solid var(--border-dark);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    padding: 10px 0;
     overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 7%,
+      black 93%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 7%,
+      black 93%,
+      transparent
+    );
   }
   .marquee-track {
     display: flex;
-    gap: 48px;
-    white-space: nowrap;
     width: max-content;
+    will-change: transform;
   }
-  .marquee-track span {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text-dim);
-    font-size: 13px;
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
   }
 
   /* image loading skeleton */

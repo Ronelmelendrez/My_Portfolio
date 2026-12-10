@@ -218,15 +218,25 @@ export default function Skills() {
         <Reveal delay={0.2}>
           <div className="marquee-wrap mt-14">
             <div className="marquee-track animate-marquee">
-              {[...marqueeStack, ...marqueeStack].map(({ name, icon: Icon }, i) => (
-                <span key={i} className="flex items-center gap-2">
-                  <Icon
-                    className="text-[16px]"
-                    style={{ color: skillColor(name) }}
-                    aria-hidden
-                  />
-                  {name}
-                </span>
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex shrink-0 items-center"
+                  aria-hidden={copy === 1}
+                >
+                  {marqueeStack.map(({ name, icon: Icon }) => (
+                    <span key={name} className="mx-1.5 shrink-0">
+                      <span className="skill-chip">
+                        <Icon
+                          size={15}
+                          style={{ color: skillColor(name) }}
+                          aria-hidden
+                        />
+                        {name}
+                      </span>
+                    </span>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
