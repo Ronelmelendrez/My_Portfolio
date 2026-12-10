@@ -662,6 +662,50 @@ body {
     justify-content: center;
   }
 
+  /* contact — info rows + form card in system tokens */
+  .contact-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    background: var(--surface);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .contact-info:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+    box-shadow: 0 16px 32px -18px rgb(var(--blue-rgb) / 0.4);
+  }
+  .contact-icon-tile {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+    background: rgb(var(--blue-rgb) / 0.1);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .contact-form-card {
+    border: 1px solid var(--border-dark);
+    border-radius: 20px;
+    padding: 28px;
+    background: var(--surface);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-card);
+  }
+
   /* project cards — large preview with an overlapping info panel */
   .project-card {
     position: relative;
@@ -972,6 +1016,12 @@ body {
   }
   .testi-shell {
     padding: 28px 20px 22px;
+  }
+  .contact-form-card {
+    padding: 20px 18px;
+  }
+  .contact-info {
+    padding: 14px 16px;
   }
   .manifest-bar {
     padding: 10px 14px;

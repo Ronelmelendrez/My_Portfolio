@@ -129,25 +129,29 @@ export default function Contact() {
           />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-14 md:grid-cols-[0.85fr_1.15fr]">
+        <div className="mt-12 grid grid-cols-1 items-start gap-10 md:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <Reveal>
-            {infoItems.map(({ icon: Icon, title, value }) => (
-              <div key={title} className="mb-6 flex items-start gap-4">
-                <div className="icon-btn h-[42px] w-[42px] flex-shrink-0">
-                  <Icon size={17} />
+            <div className="flex flex-col gap-3">
+              {infoItems.map(({ icon: Icon, title, value }) => (
+                <div key={title} className="contact-info">
+                  <span className="contact-icon-tile" aria-hidden>
+                    <Icon size={17} />
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="font-display text-[14.5px] font-semibold">{title}</h4>
+                    <p className="text-dim mt-0.5 break-words text-[13.5px] leading-relaxed">
+                      {value}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-display mb-1 text-[14.5px]">{title}</h4>
-                  <p className="text-dim text-[13.5px]">{value}</p>
-                </div>
-              </div>
-            ))}
-            <Separator className="mb-6" />
+              ))}
+            </div>
+            <Separator className="my-6" />
             <SocialLinks />
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate className="contact-form-card">
               {attempted && errorCount > 0 && (
                 <div
                   role="alert"
