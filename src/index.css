@@ -513,38 +513,116 @@ body {
     color: inherit;
   }
 
-  /* project cards */
-  .pcard {
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border-dark);
-    background: var(--surface);
+  /* project cards — large preview with an overlapping info panel */
+  .project-card {
     position: relative;
-    box-shadow: var(--shadow-card);
-    transition: 0.35s;
+    transition: transform 0.35s ease;
   }
-  .pcard::after {
-    content: '';
+  .project-card:hover {
+    transform: translateY(-5px);
+  }
+  .project-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+    border: 1px solid var(--border-dark);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: var(--surface);
+    transition: border-color 0.35s ease;
+  }
+  .project-card:hover .project-media {
+    border-color: color-mix(in srgb, var(--blue) 40%, transparent);
+  }
+  .project-media-img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .project-card:hover .project-media-img {
+    transform: scale(1.04);
+  }
+  .project-expand {
     position: absolute;
-    inset: 0;
-    border-radius: 14px;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-dark);
+    color: var(--text);
     opacity: 0;
-    transition: 0.35s;
+    transform: translateY(-4px) scale(0.92);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
     pointer-events: none;
   }
-  .pcard:hover {
-    transform: translateY(-6px);
-  }
-  .pcard:hover::after {
+  .project-card:hover .project-expand,
+  .project-card:focus-visible .project-expand {
     opacity: 1;
+    transform: none;
   }
+  .project-panel {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: -52px 14px 0;
+    padding: 22px 24px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--border-dark);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-elev) 94%, transparent),
+      color-mix(in srgb, var(--surface) 88%, transparent)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-panel);
+    transition: border-color 0.35s ease;
+  }
+  .project-card:hover .project-panel {
+    border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+  }
+  .project-tag {
+    align-self: flex-start;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-dark);
+    background: var(--chrome);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  .project-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-dark);
+    background: var(--chrome);
+    color: var(--text-dim);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .project-link:hover {
+    color: var(--cyan);
+    border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
+    transform: translateY(-1px);
+  }
+  /* used by ProjectModal */
   .pcard-bar {
     display: flex;
     gap: 6px;

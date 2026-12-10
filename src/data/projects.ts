@@ -57,6 +57,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Orbit — Analytics Dashboard',
+    category: 'Analytics Dashboard',
     description:
       'Real-time analytics platform processing 2M+ events daily with sub-second query response.',
     tech: ['React', 'Node.js', 'PostgreSQL', 'Redis'],
@@ -79,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Farm2Home — Website',
+    category: 'Startup Website',
     description:
     'Public-facing website introducing the Farm2Home startup, its mission, services, and farm-to-home marketplace.',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Vercel'],
@@ -108,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Farm2Home — Admin Dashboard',
+    category: 'Admin Dashboard',
     description:
       'Administrative dashboard for managing Farm2Home products, customers, orders, inventory, and platform operations.',
     tech: ['React', 'Express.js', 'Supabase', 'Tailwind CSS'],
@@ -137,6 +140,7 @@ export const projects: Project[] = [
   },
   {
    title: "Angkol Prito's Trucking System",
+   category: 'Operations System',
    description:
      "Multi-branch operations system for Angkol Prito's & Lechon Manok with role-based Admin and Employee portals, branch-specific logins, and real-time sales, payroll, and cash management.",
    tech: [
@@ -178,6 +182,7 @@ export const projects: Project[] = [
   },
   {
    title: 'Excel-to-Annex C — CAR Management System',
+   category: 'Management System',
    description:
      'A web-based management system that transforms Excel household records into structured Case Assessment Reports (CAR) using the official Annex C document template.',
    tech: [
@@ -221,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Fieldnote — Mobile CRM',
+    category: 'Mobile CRM',
     description: 'Offline-first field service app with a browser-native sync engine.',
     tech: ['React Native', 'RxDB', 'Express'],
     gradient: '135deg, #06B6D4, #3B82F6',
@@ -234,6 +240,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Aperture — Design System',
+    category: 'Design System',
     description: 'Shared component library adopted across six internal products.',
     tech: ['React', 'Storybook', 'Tailwind'],
     gradient: '135deg, #1E293B, #3B82F6',
