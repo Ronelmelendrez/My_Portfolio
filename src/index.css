@@ -459,6 +459,65 @@ body {
     opacity: 1;
   }
 
+  /* skills — two panels with inward-aligned hairline rows, in system tokens */
+  .skill-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--border-dark);
+    padding: 36px 32px 30px;
+    background: var(--surface);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+  }
+  .skill-panel-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .skill-row {
+    border-bottom: 1px solid var(--border-dark);
+    padding: 12px 2px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .skill-badge {
+    position: absolute;
+    left: 50%;
+    top: 46px;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--border-dark);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: var(--shadow-panel);
+  }
+  @media (min-width: 768px) {
+    .skill-panel {
+      padding-top: 110px;
+    }
+    .skill-badge {
+      display: flex;
+    }
+  }
+
   .marquee-wrap {
     border-top: 1px solid var(--border-dark);
     border-bottom: 1px solid var(--border-dark);
