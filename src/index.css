@@ -297,6 +297,11 @@ body {
     box-shadow: var(--shadow-panel);
     overflow: hidden;
   }
+  .hero-editor {
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+  }
   .editor-bar {
     display: flex;
     align-items: center;

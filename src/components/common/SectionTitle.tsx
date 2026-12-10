@@ -13,21 +13,29 @@ const SectionTitle: React.FC<SectionTitleProps> = ({ eyebrow, title, subtitle, c
   const isCentered = centered ?? center;
   return (
     <motion.div
-      className={`mb-12 ${isCentered ? "text-center" : "text-left"}`}
+      className={`mb-10 ${isCentered ? "text-center" : "text-left"}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
       {eyebrow && (
-        <span className="mb-3 inline-block font-mono text-[12px] tracking-[0.2em] uppercase text-graytext">
+        <span className="mb-3 inline-block font-mono text-[11px] tracking-[0.16em] uppercase text-cyan">
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl md:text-4xl font-bold mb-4 font-mono">
+      <h2 className="mb-4 font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.04em]">
         <span className="grad-text">{title}</span>
       </h2>
-      {subtitle && <p className="text-graytext text-lg max-w-2xl mx-auto">{subtitle}</p>}
+      {subtitle && (
+        <p
+          className={`text-dim max-w-[42rem] text-base leading-relaxed ${
+            isCentered ? "mx-auto" : ""
+          }`}
+        >
+          {subtitle}
+        </p>
+      )}
     </motion.div>
   );
 };
