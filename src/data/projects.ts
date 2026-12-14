@@ -1,7 +1,8 @@
-import orbit1 from '@/assets/images/project/orbit-1.png';
-import orbit2 from '@/assets/images/project/orbit-2.png';
-import orbit3 from '@/assets/images/project/orbit-3.png';
-import orbit4 from '@/assets/images/project/orbit-4.png';
+import farm2Home1 from '@/assets/images/project/farm2home_mobile/farm2home1.webp';
+import farm2Home2 from '@/assets/images/project/farm2home_mobile/farm2home2.webp';
+import farm2Home3 from '@/assets/images/project/farm2home_mobile/farm2home3.webp';
+import farm2Home4 from '@/assets/images/project/farm2home_mobile/farm2home4.webp';
+import farm2Home5 from '@/assets/images/project/farm2home_mobile/farm2home5.webp';
 import apmsLandingPage from '@/assets/images/project/angkol-pritos-management-system/angkolPritosSystemLandingPage.webp';
 import apmsDashboardPage from '@/assets/images/project/angkol-pritos-management-system/angkolPritosSystemDashboardPage.webp';
 import apmsSalesPage from '@/assets/images/project/angkol-pritos-management-system/angkolPritosSystemSalesPage.webp';
@@ -12,10 +13,11 @@ import etacsDashboardPage from '@/assets/images/project/excel-to-annex-c-system/
 import etacsExcelImportPage from '@/assets/images/project/excel-to-annex-c-system/excelToAnnexExcelImportsPage.webp';
 import etacsReportGeneratorPage from '@/assets/images/project/excel-to-annex-c-system/excelToAnnexReportGeneratorPage.webp';
 import etacsAuditPage from '@/assets/images/project/excel-to-annex-c-system/excelToAnnexAuditPage.webp';
-import fieldnote1 from '@/assets/images/project/fieldnote-1.png';
-import fieldnote2 from '@/assets/images/project/fieldnote-2.png';
-import fieldnote3 from '@/assets/images/project/fieldnote-3.png';
-import fieldnote4 from '@/assets/images/project/fieldnote-4.png';
+import medQuizLandingPage from '@/assets/images/project/medquiz-ai/medquizLanding.webp';
+import medQuizDashboardPage from '@/assets/images/project/medquiz-ai/medquizDashboard.webp';
+import medQuizSubjectPage from '@/assets/images/project/medquiz-ai/medquizSubject.webp';
+import medQuizQuizGeneratorPage from '@/assets/images/project/medquiz-ai/medquizGenerator.webp';
+import medQuizExamPage from '@/assets/images/project/medquiz-ai/medquizExam.webp';
 import aperture1 from '@/assets/images/project/aperture-1.png';
 import aperture2 from '@/assets/images/project/aperture-2.png';
 import aperture3 from '@/assets/images/project/aperture-3.png';
@@ -55,28 +57,31 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+ 
   {
-    title: 'Orbit — Analytics Dashboard',
-    category: 'Analytics Dashboard',
+    title: 'Farm2Home — Mobile App',
+    category: 'Startup Mobile Application',
     description:
-      'Real-time analytics platform processing 2M+ events daily with sub-second query response.',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Redis'],
-    gradient: '135deg, #3B82F6, #06B6D4',
+      'A mobile shopping application that makes ordering fresh vegetables and ready-to-cook meal packs convenient for households through a seamless farm-to-home experience.',
+    tech: ['React Native', 'Expo', 'TypeScript', 'NativeWind', 'Zustand'],
+    gradient: '135deg, #16A34A, #84CC16',
     liveUrl: '#',
     githubUrl: '#',
-    image: orbit1,
-    images: [orbit1, orbit2, orbit3, orbit4],
+    image: farm2Home1,
+    images: [farm2Home2, farm2Home3, farm2Home4, farm2Home5],
     longDescription:
-      'Orbit is a real-time analytics platform that ingests over 2 million events per day and turns them into live, explorable dashboards. Events stream through a Node.js ingestion layer, aggregate into PostgreSQL, and hot datasets are cached in Redis to keep query responses under a second — even across months of historical data.',
+      'Farm2Home is a mobile application designed to bring fresh, locally sourced vegetables closer to consumers in Northern Mindanao. It provides a convenient shopping experience where customers can browse vegetable products, explore ready-to-cook meal packs, and place orders directly from their mobile devices. Featuring familiar Filipino dishes such as Ginataang Langka and Adobong Sitaw, the app aims to simplify everyday meal preparation while supporting local farmers and agricultural communities.',
     features: [
-      'Real-time event ingestion with WebSocket-powered live charts',
-      'Sub-second queries on 2M+ daily events via Redis caching',
-      'Custom dashboard builder with drag-and-drop widgets',
-      'Role-based access control and shareable report links',
+      'Mobile-first shopping experience for fresh vegetables and produce',
+      'Browse vegetable products with weight, shelf life, and storage information',
+      'Ready-to-cook meal packs featuring convenient Filipino recipes',
+      'Shopping cart and streamlined order placement',
+      'Delivery fee calculation with free delivery for orders worth ₱500 or more',
+      'User-friendly product browsing and order management',
     ],
-    role: 'Full Stack Developer',
-    year: '2024',
-    status: 'Live',
+    role: 'Mobile App Developer & Co-Founder',
+    year: '2026',
+    status: 'In Development',
   },
   {
     title: 'Farm2Home — Website',
@@ -104,19 +109,19 @@ export const projects: Project[] = [
       'Clear calls-to-action for customers and partners',
       'Deployed and accessible through Vercel',
   ],
-    role: 'Frontend Developer',
+    role: 'Frontend Developer & Co-Founder',
     year: '2026',
     status: 'Live',
   },
   {
     title: 'Farm2Home — Admin Dashboard',
-    category: 'Admin Dashboard',
+    category: 'Startup Admin',
     description:
       'Administrative dashboard for managing Farm2Home products, customers, orders, inventory, and platform operations.',
     tech: ['React', 'Express.js', 'Supabase', 'Tailwind CSS'],
     gradient: '135deg, #15803D, #0F766E',
     liveUrl: 'https://farmtohome-ashy.vercel.app/',
-    githubUrl: 'https://github.com/Ronelmelendrez/Farmtohome',
+    githubUrl: '#',
     image: f2hAdminLandingPage,
     images: [
       f2hAdminProductPage,
@@ -134,7 +139,7 @@ export const projects: Project[] = [
       'Supabase-powered database integration',
       'Administrative tools for managing the Farm2Home platform',
     ],
-    role: 'Full Stack Developer',
+    role: 'Full Stack Developer & Co-Founder',
     year: '2026',
     status: 'Live',
   },
@@ -225,17 +230,53 @@ export const projects: Project[] = [
    status: 'Live',
   },
   {
-    title: 'Fieldnote — Mobile CRM',
-    category: 'Mobile CRM',
-    description: 'Offline-first field service app with a browser-native sync engine.',
-    tech: ['React Native', 'RxDB', 'Express'],
-    gradient: '135deg, #06B6D4, #3B82F6',
-    liveUrl: '#',
-    githubUrl: '#',
-    image: fieldnote1,
-    images: [fieldnote1, fieldnote2, fieldnote3, fieldnote4],
-    role: 'Mobile Developer',
-    year: '2023',
+    title: 'MedQuiz AI',
+    category: 'AI Medical Study Platform',
+    description:
+      'A web-based medical study platform that converts course materials into review-gated study resources, AI-generated quizzes, and tracked exam practice.',
+    tech: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Radix UI',
+      'Supabase',
+      'PostgreSQL',
+      'Groq AI',
+      'Python',
+      'Tesseract OCR',
+    ],
+    gradient: '135deg, #2563EB, #0F766E',
+    liveUrl: '',
+    githubUrl:
+      'https://github.com/Ronelmelendrez/MedQuiz_AI',
+    image: medQuizLandingPage,
+    images: [
+      medQuizDashboardPage,
+      medQuizSubjectPage,
+      medQuizQuizGeneratorPage,
+      medQuizExamPage,
+    ],
+    longDescription:
+      'MedQuiz AI is a full-stack medical learning platform that helps students turn PDF, DOCX, PPTX, and text-based course materials into focused quiz practice. The system uses durable material ingestion, text extraction, OCR fallback, PDF visual analysis, and a page-review approval workflow before study content can be activated for quiz generation. AI-generated questions support topic-based study, multiple-choice practice, situational multi-select questions, timed exam sessions, flashcards, answer review, and performance analytics. Supabase provides authentication, PostgreSQL storage, private file handling, database functions, row-level security, and review-gated source validation.',
+    features: [
+      'PDF, DOCX, PPTX, and text material ingestion',
+      'Durable, retryable ingestion jobs with lease recovery',
+      'Selectable-text extraction and Tesseract OCR fallback',
+      'PDF page rendering and Groq-powered visual analysis',
+      'Page-level text correction and visual review',
+      'Review-gated staging and activation of material chunk sets',
+      'AI-generated multiple-choice and situational multi-select quizzes',
+      'Topic outlines and source-aware question generation',
+      'Timed exam sessions and flashcards',
+      'Answer explanations and source review',
+      'Quiz history, results, and study analytics',
+      'Subject and topic library organization',
+      'Authenticated account settings and privacy controls',
+      'Supabase authentication and row-level data security',
+    ],
+    role: 'Full Stack Developer',
+    year: '2026',
     status: 'Live',
   },
   {
