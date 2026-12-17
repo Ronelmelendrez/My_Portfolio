@@ -6,8 +6,8 @@ import ScrollProgress from "./components/common/ScrollProgress";
 import BackToTop from "./components/common/BackToTop";
 import StickyMobileCta from "./components/common/StickyMobileCta";
 import RouteLoader from "./components/common/RouteLoader";
+import Home from "./pages/Home";
 
-const Home = lazy(() => import("./pages/Home"));
 const Projects = lazy(() => import("./pages/Projects"));
 const Contact = lazy(() => import("./pages/Contact"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));

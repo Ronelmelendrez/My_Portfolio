@@ -44,6 +44,27 @@
       html[data-theme="light"] .boot-splash {
         background: #edf3fb;
       }
+      .boot-title {
+        max-width: 20ch;
+        margin: 0;
+        padding: 0 24px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.35rem, 4.7vw, 3.75rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+        text-align: center;
+        color: #e7ecf5;
+      }
+      html[data-theme="light"] .boot-title {
+        color: #050505;
+      }
+      .boot-title span {
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
       .boot-brand {
         font-size: 18px;
         font-weight: 600;
@@ -167,7 +188,11 @@
   </head>
   <body>
     <div id="root">
-      <div class="boot-splash" role="status" aria-label="Loading">
+      <div class="boot-splash">
+        <h1 class="boot-title">
+          Building software<br />that ships
+          <span>without drama.</span>
+        </h1>
         <div class="boot-brand">
           <span class="b-l">&lt;</span>Ronel<span class="b-r">/&gt;</span>
         </div>
