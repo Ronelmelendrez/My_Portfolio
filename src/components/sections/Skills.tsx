@@ -1,4 +1,6 @@
+import { useRef, useState } from 'react';
 import type { IconType } from 'react-icons';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   SiReact,
   SiNextdotjs,
@@ -41,7 +43,7 @@ import {
 import Reveal from '../common/Reveal';
 import Container from '../common/Container';
 import SectionTitle from '../common/SectionTitle';
-import { skillLayers, marqueeStack, type SkillLayer } from '@/data/skills';
+import { skillLayers, type SkillLayer } from '@/data/skills';
 
 /** Brand icon per skill name (data file keeps plain strings). */
 const SKILL_ICONS: Record<string, IconType> = {
@@ -112,6 +114,51 @@ const SKILL_COLORS: Record<string, string> = {
 
 const skillColor = (name: string): string => SKILL_COLORS[name] ?? 'var(--blue)';
 
+/** Mastery 0–100 per skill, shown as a fill bar on each tile. */
+const SKILL_MASTERY: Record<string, number> = {
+  // Frontend
+  React: 92,
+  'Next.js': 88,
+  TypeScript: 93,
+  'Tailwind CSS': 94,
+  'Vue.js': 70,
+  HTML: 80,
+  CSS: 80,
+  JavaScript: 91,
+  // Backend
+  'Node.js': 86,
+  Express: 83,
+  GraphQL: 50,
+  'REST APIs': 91,
+  Python: 74,
+  // Mobile
+  'React Native': 95,
+  Expo: 90,
+  'Flutter (basic)': 48,
+  // Database
+  PostgreSQL: 86,
+  Supabase: 94,
+  Redis: 70,
+  Prisma: 81,
+  MySQL: 79,
+  // Cloud & DevOps
+  AWS: 45,
+  Docker: 85,
+  'CI/CD': 89,
+  Vercel: 91,
+  Render: 92,
+  // Tools
+  Git: 93,
+  Figma: 81,
+  Postman: 86,
+};
+
+const skillMastery = (name: string): number => SKILL_MASTERY[name] ?? 75;
+
+/** Mastery ring geometry (SVG viewBox 56×56, r=24). */
+const RING_RADIUS = 24;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
 /** Category icon, keyed by layer title. */
 const LAYER_ICONS: Record<string, IconType> = {
   Frontend: FiLayout,
@@ -122,67 +169,47 @@ const LAYER_ICONS: Record<string, IconType> = {
   Tools: FiTool,
 };
 
+const layerIcon = (title: string): IconType => LAYER_ICONS[title] ?? FiCode;
+
 /**
- * Two-panel layout: layers split across a left and a right panel,
- * with rows aligned toward the center seam, like the reference.
+ * Tabbed skills panel: a pill tab bar (Frontend, Backend, …) where only the
+ * selected category is shown below. The active pill animates between tabs
+ * with a shared layout transition; ←/→ keys move between tabs.
  */
-function SkillPanel({
-  layers,
-  side,
-}: {
-  layers: SkillLayer[];
-  /** 0 = left panel (rows align right), 1 = right panel (rows align left) */
-  side: 0 | 1;
-}) {
-  const inward = side === 0 ? 'md:justify-end md:text-right' : 'md:justify-start md:text-left';
-  return (
-    <section className="skill-panel">
-      {layers.map((layer) => {
-        const CategoryIcon = LAYER_ICONS[layer.title] ?? FiCode;
-        return (
-          <div key={layer.title}>
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="skill-panel-label order-1">{side === 0 ? layer.label : ''}</span>
-              <h3 className="order-2 flex items-center gap-2 text-[19px] font-semibold tracking-tight">
-                <CategoryIcon size={17} aria-hidden />
-                {layer.title}
-              </h3>
-              <span className="skill-panel-label order-3">{side === 1 ? layer.label : ''}</span>
-            </div>
-
-            <ul className="mt-3">
-              {layer.items.map((name, idx) => {
-                const Icon = skillIcon(name);
-                // Middle rows are larger/bolder, edges smaller — as in the reference.
-                const t = layer.items.length > 1 ? idx / (layer.items.length - 1) : 0.5;
-                const emphasis = 1 - Math.abs(t - 0.5) * 2;
-                const fontSize = 13.5 + emphasis * 5.5;
-                return (
-                  <li key={name} className="skill-row">
-                    <span className={`flex items-center gap-2.5 ${inward}`} style={{ fontSize }}>
-                      <Icon
-                        size={Math.round(fontSize * 0.95)}
-                        className="shrink-0"
-                        style={{ color: skillColor(name) }}
-                        aria-hidden
-                      />
-                      <span className={emphasis > 0.66 ? 'font-semibold' : 'font-medium'}>{name}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })}
-    </section>
-  );
-}
-
 export default function Skills() {
-  const mid = Math.ceil(skillLayers.length / 2);
-  const panels: SkillLayer[][] = [skillLayers.slice(0, mid), skillLayers.slice(mid)];
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const total = skillLayers.reduce((sum, layer) => sum + layer.items.length, 0);
+  const layer: SkillLayer = skillLayers[active];
+  const ActiveIcon = layerIcon(layer.title);
+
+  const selectTab = (index: number, focus = false) => {
+    const next = (index + skillLayers.length) % skillLayers.length;
+    setActive(next);
+    if (focus) tabRefs.current[next]?.focus();
+
+    /* On narrow screens the tab bar scrolls horizontally — keep the newly
+       selected tab centered in the visible strip. */
+    const bar = tabsRef.current;
+    const tab = tabRefs.current[next];
+    if (bar && tab && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({
+        left: tab.offsetLeft - (bar.clientWidth - tab.clientWidth) / 2,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  const onTabKeyDown = (event: React.KeyboardEvent, index: number) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectTab(index + 1, true);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectTab(index - 1, true);
+    }
+  };
 
   return (
     <section id="skills" className="py-20 md:py-[120px]">
@@ -196,50 +223,164 @@ export default function Skills() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative">
-            {/* Center badge overlapping both panels */}
-            <div className="skill-badge" aria-hidden>
-              <span className="text-[8.5px] font-medium uppercase tracking-[0.22em] opacity-70">
-                Skills
-              </span>
-              <span className="font-display text-[30px] font-bold leading-none">{total}</span>
-              <span className="text-[8.5px] font-medium uppercase tracking-[0.22em] opacity-70">
-                Stacked
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <SkillPanel layers={panels[0]} side={0} />
-              <SkillPanel layers={panels[1]} side={1} />
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <div className="marquee-wrap mt-14">
-            <div className="marquee-track animate-marquee">
-              {[0, 1].map((copy) => (
-                <div
-                  key={copy}
-                  className="flex shrink-0 items-center"
-                  aria-hidden={copy === 1}
+          {/* Tab bar — only the selected category is shown */}
+          <div
+            ref={tabsRef}
+            role="tablist"
+            aria-label="Skill categories"
+            className="skill-tabs"
+          >
+            {skillLayers.map((tab, i) => {
+              const Icon = layerIcon(tab.title);
+              const selected = i === active;
+              return (
+                <button
+                  key={tab.title}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`skill-tab-${i}`}
+                  aria-selected={selected}
+                  aria-controls={`skill-panel-${i}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => selectTab(i)}
+                  onKeyDown={(e) => onTabKeyDown(e, i)}
+                  className={`skill-tab${selected ? ' is-active' : ''}`}
                 >
-                  {marqueeStack.map(({ name, icon: Icon }) => (
-                    <span key={name} className="mx-1.5 shrink-0">
-                      <span className="skill-chip">
-                        <Icon
-                          size={15}
-                          style={{ color: skillColor(name) }}
-                          aria-hidden
-                        />
-                        {name}
-                      </span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
+                  {selected && (
+                    <motion.span
+                      layoutId="skill-tab-pill"
+                      className="skill-tab-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      aria-hidden
+                    />
+                  )}
+                  <Icon size={15} className="relative z-10 shrink-0" aria-hidden />
+                  <span className="relative z-10">{tab.title}</span>
+                  <span className="skill-tab-count relative z-10" aria-hidden>
+                    {tab.items.length}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+
+          {/* Selected category panel */}
+          <div className="relative mt-5">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={layer.title}
+                id={`skill-panel-${active}`}
+                role="tabpanel"
+                aria-labelledby={`skill-tab-${active}`}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: [0.2, 0.7, 0.2, 1] }}
+                className="skill-card"
+              >
+                <header className="flex flex-wrap items-center gap-4">
+                  <span className="skill-card-icon" aria-hidden>
+                    <ActiveIcon size={21} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-xl font-semibold leading-tight tracking-tight">
+                      {layer.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-dim">
+                      {layer.label}
+                    </p>
+                  </div>
+                  <span className="skill-card-count" aria-label={`${layer.items.length} tools`}>
+                    {layer.items.length} tools
+                  </span>
+                </header>
+
+                <ul className="mt-6 grid grid-cols-2 gap-2.5 border-t border-border pt-6 md:grid-cols-3 xl:grid-cols-4">
+                  {layer.items.map((name, i) => {
+                    const Icon = skillIcon(name);
+                    const mastery = skillMastery(name);
+                    return (
+                      <motion.li
+                        key={name}
+                        initial={{ opacity: 0, scale: 0.94 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.25, delay: 0.04 + i * 0.04 }}
+                      >
+                        <span className="skill-tile">
+                          <span
+                            className="skill-ring-wrap"
+                            role="progressbar"
+                            aria-label={`${name} mastery`}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={mastery}
+                          >
+                            <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden>
+                              <circle
+                                cx="28"
+                                cy="28"
+                                r={RING_RADIUS}
+                                fill="none"
+                                stroke="var(--chrome)"
+                                strokeWidth="4"
+                              />
+                              <motion.circle
+                                cx="28"
+                                cy="28"
+                                r={RING_RADIUS}
+                                fill="none"
+                                stroke="var(--cyan)"
+                                strokeWidth="4"
+                                strokeLinecap="round"
+                                strokeDasharray={RING_CIRCUMFERENCE}
+                                initial={{ strokeDashoffset: RING_CIRCUMFERENCE }}
+                                animate={{
+                                  strokeDashoffset:
+                                    RING_CIRCUMFERENCE * (1 - mastery / 100),
+                                }}
+                                transition={{
+                                  duration: 0.8,
+                                  delay: 0.15 + i * 0.04,
+                                  ease: [0.2, 0.7, 0.2, 1],
+                                }}
+                                style={{
+                                  transform: 'rotate(-90deg)',
+                                  transformOrigin: 'center',
+                                }}
+                              />
+                            </svg>
+                            <span className="skill-ring-icon" aria-hidden>
+                              <Icon
+                                size={20}
+                                style={{ color: skillColor(name) }}
+                              />
+                            </span>
+                          </span>
+                          <span className="text-[13.5px] font-medium leading-tight">
+                            {name}
+                          </span>
+                          <span className="font-mono text-[11px] font-semibold text-cyan">
+                            {mastery}%
+                          </span>
+                        </span>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </motion.article>
+            </AnimatePresence>
+          </div>
+
+          <p className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-dim">
+            <span>{total} technologies</span>
+            <span aria-hidden className="text-cyan">·</span>
+            <span>{skillLayers.length} layers</span>
+            <span aria-hidden className="text-cyan">·</span>
+            <span>shipped to production</span>
+          </p>
         </Reveal>
       </Container>
     </section>
