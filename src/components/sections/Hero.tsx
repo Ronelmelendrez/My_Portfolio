@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import Ballpit from '../Ballpit';
 import Container from '../common/Container';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import Counter from '../common/Counter';
 import TypedCode from './TypedCode';
 

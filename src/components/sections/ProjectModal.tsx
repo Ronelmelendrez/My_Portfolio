@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiCalendar, FiCheck, FiExternalLink, FiGithub, FiUser } from 'react-icons/fi';
 import ImageSlider from '../common/ImageSlider';
 import Modal from '../common/Modal';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import type { Project } from '@/data/projects';
 

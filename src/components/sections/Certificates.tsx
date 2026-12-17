@@ -4,7 +4,7 @@ import Reveal from '../common/Reveal';
 import Container from '../common/Container';
 import SectionTitle from '../common/SectionTitle';
 import CertificateModal from './CertificateModal';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { certificates, type Certificate } from '@/data/certificates';
 

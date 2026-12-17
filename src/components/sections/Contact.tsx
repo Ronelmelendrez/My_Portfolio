@@ -5,11 +5,11 @@ import Reveal from '../common/Reveal';
 import Container from '../common/Container';
 import SectionTitle from '../common/SectionTitle';
 import SocialLinks from '../common/SocialLinks';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Textarea } from '@/components/ui/Textarea';
+import { Label } from '@/components/ui/Label';
+import { Separator } from '@/components/ui/Separator';
 
 const infoItems = [
   { icon: FiMail, title: 'Gmail', value: 'ronelmelendrez01@gmail.com' },

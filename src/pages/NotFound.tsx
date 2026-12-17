@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import usePageMeta from '../hooks/usePageMeta';
 import Container from '../components/common/Container';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 
 const NotFound: React.FC = () => {
   const { pathname } = useLocation();

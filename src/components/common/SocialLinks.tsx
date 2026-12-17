@@ -1,5 +1,5 @@
 import { FiGithub, FiLinkedin, FiInstagram, FiFacebook} from 'react-icons/fi';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 
 const links = [
   { icon: FiGithub, href: 'https://github.com/Ronelmelendrez', label: 'GitHub' },

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiMoon, FiSun } from "react-icons/fi";
 import Container from "../common/Container";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 
 const NAV_ITEMS = [
   { href: "#about", label: "About" },

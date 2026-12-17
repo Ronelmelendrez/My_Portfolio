@@ -4,7 +4,7 @@ import { FiChevronLeft, FiChevronRight, FiMessageSquare, FiStar } from 'react-ic
 import Reveal from '../common/Reveal';
 import Container from '../common/Container';
 import SectionTitle from '../common/SectionTitle';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/Avatar';
 import { testimonials } from '@/data/testimonials';
 
 export default function Testimonials() {
