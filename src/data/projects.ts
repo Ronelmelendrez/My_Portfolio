@@ -18,10 +18,6 @@ import medQuizDashboardPage from '@/assets/images/project/medquiz-ai/medquizDash
 import medQuizSubjectPage from '@/assets/images/project/medquiz-ai/medquizSubject.webp';
 import medQuizQuizGeneratorPage from '@/assets/images/project/medquiz-ai/medquizGenerator.webp';
 import medQuizExamPage from '@/assets/images/project/medquiz-ai/medquizExam.webp';
-import aperture1 from '@/assets/images/project/aperture-1.png';
-import aperture2 from '@/assets/images/project/aperture-2.png';
-import aperture3 from '@/assets/images/project/aperture-3.png';
-import aperture4 from '@/assets/images/project/aperture-4.png';
 import farmWebHome from '@/assets/images/project/farm2home_website/webhomepage.webp';
 import farmShop from '@/assets/images/project/farm2home_website/shoppage.webp';
 import farmAbout from '@/assets/images/project/farm2home_website/aboutpage.webp';
@@ -278,27 +274,5 @@ export const projects: Project[] = [
     role: 'Full Stack Developer',
     year: '2026',
     status: 'Live',
-  },
-  {
-    title: 'Aperture — Design System',
-    category: 'Design System',
-    description: 'Shared component library adopted across six internal products.',
-    tech: ['React', 'Storybook', 'Tailwind'],
-    gradient: '135deg, #1E293B, #3B82F6',
-    liveUrl: '#',
-    githubUrl: '#',
-    image: aperture1,
-    images: [aperture1, aperture2, aperture3, aperture4],
-    longDescription:
-      'Aperture is a shared component library adopted across six internal products. Built on React and Tailwind with accessibility baked in, every component ships with Storybook documentation, visual regression tests, and design tokens that keep color and spacing consistent across every product surface.',
-    features: [
-      '40+ accessible React components with keyboard support',
-      'Design tokens for consistent color, spacing, and type',
-      'Storybook documentation with live playgrounds',
-      'Visual regression testing on every pull request',
-    ],
-    role: 'Frontend Developer',
-    year: '2023',
-    status: 'Live',
-  },
+  }
 ];
