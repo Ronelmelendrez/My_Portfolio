@@ -177,6 +177,25 @@ body {
       transparent 95%
     );
   }
+  /* layer + cells that fill the grid square under the cursor (GridCursorGlow).
+     Cells are exactly one grid square (64×64) and are translate()-d onto the
+     cell under the pointer, so the fill edges coincide with the grid lines. */
+  .grid-cursor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .grid-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    background: rgb(var(--blue-rgb) / 0.28);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
   .glow-orb {
     position: absolute;
     border-radius: 50%;

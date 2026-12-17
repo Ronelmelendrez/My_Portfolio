@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import { useTheme } from "../context/ThemeContext";
+import GridCursorGlow from "../components/common/GridCursorGlow";
 
 const MainLayout: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -59,6 +60,7 @@ const MainLayout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <div className="bg-atmos" aria-hidden="true">
+        <GridCursorGlow />
         <span className="atmos-orb atmos-orb-a" />
         <span className="atmos-orb atmos-orb-b" />
         <span className="atmos-orb atmos-orb-c" />
