@@ -38,9 +38,9 @@ export interface Project {
   githubUrl: string;
   /** Cover image shown on the project card and used as the slider's first slide. */
   image?: string;
-  /** Gallery images shown in the project modal slider. */
+  /** Gallery images shown on the project detail page slider. */
   images?: string[];
-  /** Full-detail content shown in the project modal (falls back to description when omitted). */
+  /** Full-detail content shown on the project detail page (falls back to description when omitted). */
   longDescription?: string;
   features?: string[];
   role?: string;
@@ -51,6 +51,17 @@ export interface Project {
   featured?: boolean;
   platform?: string;
 }
+
+/** URL slug for a project's detail page, e.g. "MedQuiz AI" → "medquiz-ai". */
+export const projectSlug = (project: Pick<Project, 'title'>): string =>
+  project.title
+    .replace(/['’]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const findProjectBySlug = (slug: string | undefined): Project | undefined =>
+  projects.find((p) => projectSlug(p) === slug);
 
 export const projects: Project[] = [
  

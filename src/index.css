@@ -895,7 +895,7 @@ body {
     pointer-events: none;
   }
   .project-card:hover .project-expand,
-  .project-card:focus-visible .project-expand {
+  .project-card:focus-within .project-expand {
     opacity: 1;
     transform: none;
   }
@@ -954,36 +954,6 @@ body {
     border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
     transform: translateY(-1px);
   }
-  /* used by ProjectModal */
-  .pcard-bar {
-    display: flex;
-    gap: 6px;
-    padding: 11px 14px;
-    background: var(--chrome);
-    border-bottom: 1px solid var(--border-dark);
-  }
-  .pcard-img {
-    height: 170px;
-    position: relative;
-    overflow: hidden;
-  }
-  .pcard-img > div {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(59, 130, 246, 0.35),
-      rgba(6, 182, 212, 0.35)
-    );
-    transition: 0.4s;
-  }
-  .pcard:hover .pcard-img > div {
-    opacity: 0.15;
-  }
-  .pcard-links a:hover {
-    color: var(--cyan);
-  }
-
   /* services — dark blue-glow cards with outlined device illustrations */
   .svc-card {
     position: relative;

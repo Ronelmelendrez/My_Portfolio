@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 interface ImageSliderProps {
   images: string[];
   alt: string;
+  /** Height/sizing classes for the slider region (defaults to the compact modal height). */
+  className?: string;
 }
 
 type SlideState = [index: number, direction: number];
@@ -16,14 +18,13 @@ const slideVariants = {
 };
 
 /**
- * Image slider used in the project modal: arrow buttons, dot indicators,
- * a slide counter, keyboard arrow keys, and touch/mouse drag — with
- * directional framer-motion transitions (fade-only when reduced motion
- * is preferred). Slides are absolutely positioned so they sweep over
- * each other, and the container fills a large share of the modal height
- * so full-page screenshots display clearly.
+ * Image slider used on the project detail page: arrow buttons, dot
+ * indicators, a slide counter, keyboard arrows (while the gallery is
+ * focused), and touch/mouse drag — with directional framer-motion
+ * transitions (fade-only when reduced motion is preferred). Slides are
+ * absolutely positioned so they sweep over each other.
  */
-export default function ImageSlider({ images, alt }: ImageSliderProps) {
+export default function ImageSlider({ images, alt, className = '' }: ImageSliderProps) {
   const [[index, direction], setSlide] = useState<SlideState>([0, 1]);
   const [imgLoaded, setImgLoaded] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -45,21 +46,19 @@ export default function ImageSlider({ images, alt }: ImageSliderProps) {
     [count, index],
   );
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowRight') paginate(1);
-      if (event.key === 'ArrowLeft') paginate(-1);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [paginate]);
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'ArrowRight') paginate(1);
+    if (event.key === 'ArrowLeft') paginate(-1);
+  };
 
   return (
     <div
-      className={`relative h-[45vh] shrink-0 overflow-hidden ${imgLoaded ? '' : 'img-skeleton'}`}
+      className={`relative shrink-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan ${className || 'h-[45vh]'} ${imgLoaded ? '' : 'img-skeleton'}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={`${alt} gallery`}
+      tabIndex={count > 1 ? 0 : undefined}
+      onKeyDown={onKeyDown}
     >
       <AnimatePresence initial={false} custom={direction}>
         <motion.img
@@ -91,7 +90,8 @@ export default function ImageSlider({ images, alt }: ImageSliderProps) {
             type="button"
             onClick={() => paginate(-1)}
             aria-label="Previous image"
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white backdrop-blur-sm transition hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            style={{ background: 'rgb(var(--blue-rgb) / 0.72)' }}
           >
             <FiChevronLeft size={18} />
           </button>
@@ -99,7 +99,8 @@ export default function ImageSlider({ images, alt }: ImageSliderProps) {
             type="button"
             onClick={() => paginate(1)}
             aria-label="Next image"
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white backdrop-blur-sm transition hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            style={{ background: 'rgb(var(--blue-rgb) / 0.72)' }}
           >
             <FiChevronRight size={18} />
           </button>
@@ -119,7 +120,10 @@ export default function ImageSlider({ images, alt }: ImageSliderProps) {
             ))}
           </div>
 
-          <span className="absolute bottom-2.5 right-3 z-10 rounded-full bg-black/35 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-sm">
+          <span
+            className="absolute bottom-2.5 right-3 z-10 rounded-full px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-sm"
+            style={{ background: 'color-mix(in srgb, var(--navy) 55%, transparent)' }}
+          >
             {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
           </span>
         </>
