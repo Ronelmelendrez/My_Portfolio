@@ -25,36 +25,43 @@ const MainLayout: React.FC = () => {
       "library",
       "contact",
     ];
-    let frame = 0;
+    const visibleSections = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.add(entry.target.id);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
 
-    const updateActiveSection = () => {
-      const marker = window.scrollY + 160;
-      let current = "";
-
-      for (const id of sectionIds) {
-        const section = document.getElementById(id);
-        if (section && section.offsetTop <= marker) {
-          current = id;
+        let current = "";
+        for (let i = sectionIds.length - 1; i >= 0; i -= 1) {
+          if (visibleSections.has(sectionIds[i])) {
+            current = sectionIds[i];
+            break;
+          }
         }
-      }
+        setActiveSection(current ?? "");
+      },
+      {
+        rootMargin: "-160px 0px -55% 0px",
+        threshold: 0,
+      },
+    );
 
-      setActiveSection(current);
-    };
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
 
-    const scheduleUpdate = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateActiveSection);
-    };
+    const hashSection = hash.slice(1);
+    if (sectionIds.includes(hashSection)) {
+      setActiveSection(hashSection);
+    }
 
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
+    return () => observer.disconnect();
   }, [pathname, hash]);
 
   return (

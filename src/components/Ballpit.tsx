@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import type { IconType } from 'react-icons';
+import { useEffect, useRef, useState } from "react";
+import type { IconType } from "react-icons";
 import {
   SiReact,
   SiTypescript,
@@ -20,30 +20,30 @@ import {
   SiHtml5,
   SiCss,
   SiPrisma,
-} from 'react-icons/si';
-import { FaAws } from 'react-icons/fa';
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 const ICON_POOL: Array<{ Icon: IconType; color: string }> = [
-  { Icon: SiReact, color: '#61DAFB' },
-  { Icon: SiTypescript, color: '#3178C6' },
-  { Icon: SiJavascript, color: '#F7DF1E' },
-  { Icon: SiNodedotjs, color: '#5FA04E' },
-  { Icon: SiPython, color: '#3776AB' },
-  { Icon: SiTailwindcss, color: '#06B6D4' },
-  { Icon: SiDocker, color: '#2496ED' },
-  { Icon: SiPostgresql, color: '#4169E1' },
-  { Icon: SiMongodb, color: '#47A248' },
-  { Icon: SiGraphql, color: '#E10098' },
-  { Icon: SiGit, color: '#F05032' },
-  { Icon: SiFigma, color: '#F24E1E' },
-  { Icon: SiNextdotjs, color: 'var(--brand-white)' },
-  { Icon: SiRedis, color: '#FF4438' },
-  { Icon: SiExpress, color: 'var(--brand-white)' },
-  { Icon: SiVite, color: '#646CFF' },
-  { Icon: SiHtml5, color: '#E34F26' },
-  { Icon: SiCss, color: '#663399' },
-  { Icon: SiPrisma, color: '#2D3748' },
-  { Icon: FaAws, color: '#FF9900' },
+  { Icon: SiReact, color: "#61DAFB" },
+  { Icon: SiTypescript, color: "#3178C6" },
+  { Icon: SiJavascript, color: "#F7DF1E" },
+  { Icon: SiNodedotjs, color: "#5FA04E" },
+  { Icon: SiPython, color: "#3776AB" },
+  { Icon: SiTailwindcss, color: "#06B6D4" },
+  { Icon: SiDocker, color: "#2496ED" },
+  { Icon: SiPostgresql, color: "#4169E1" },
+  { Icon: SiMongodb, color: "#47A248" },
+  { Icon: SiGraphql, color: "#E10098" },
+  { Icon: SiGit, color: "#F05032" },
+  { Icon: SiFigma, color: "#F24E1E" },
+  { Icon: SiNextdotjs, color: "var(--brand-white)" },
+  { Icon: SiRedis, color: "#FF4438" },
+  { Icon: SiExpress, color: "var(--brand-white)" },
+  { Icon: SiVite, color: "#646CFF" },
+  { Icon: SiHtml5, color: "#E34F26" },
+  { Icon: SiCss, color: "#663399" },
+  { Icon: SiPrisma, color: "#2D3748" },
+  { Icon: FaAws, color: "#FF9900" },
 ];
 
 interface Ball {
@@ -68,7 +68,7 @@ interface BallpitProps {
 }
 
 const Ballpit = ({
-  className = '',
+  className = "",
   count = 100,
   gravity = 0.01,
   friction = 0.9975,
@@ -90,7 +90,7 @@ const Ballpit = ({
         vx: (Math.random() - 0.5) * 80,
         vy: (Math.random() - 0.5) * 80,
       };
-    })
+    }),
   );
 
   useEffect(() => {
@@ -99,6 +99,14 @@ const Ballpit = ({
 
     const control = { x: -9999, y: -9999, active: false };
     const controlRadius = 40;
+    let width = container.clientWidth;
+    let height = container.clientHeight;
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      width = entry.contentRect.width;
+      height = entry.contentRect.height;
+    });
+    resizeObserver.observe(container);
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
@@ -113,15 +121,13 @@ const Ballpit = ({
       }
     };
 
-    const cw = container.clientWidth;
-    const ch = container.clientHeight;
-    balls.forEach(b => {
-      b.x = Math.random() * cw;
-      b.y = Math.random() * ch;
+    balls.forEach((b) => {
+      b.x = Math.random() * width;
+      b.y = Math.random() * height;
     });
 
     if (followCursor) {
-      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener("pointermove", onPointerMove);
     }
 
     const gravityPx = gravity * 400;
@@ -131,8 +137,8 @@ const Ballpit = ({
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      const W = container.clientWidth;
-      const H = container.clientHeight;
+      const W = width;
+      const H = height;
 
       for (const b of balls) {
         b.vy += gravityPx * dt;
@@ -219,8 +225,9 @@ const Ballpit = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
       if (followCursor) {
-        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener("pointermove", onPointerMove);
       }
     };
   }, [balls, count, gravity, friction, wallBounce, followCursor]);
@@ -228,17 +235,22 @@ const Ballpit = ({
   return (
     <div
       ref={containerRef}
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden [contain:layout_paint_style] ${className}`}
       aria-hidden="true"
     >
       {balls.map((b, i) => (
         <div
           key={i}
-          ref={el => {
+          ref={(el) => {
             b.el = el;
           }}
           className="absolute"
-          style={{ width: b.size, height: b.size, color: b.color }}
+          style={{
+            width: b.size,
+            height: b.size,
+            color: b.color,
+            willChange: "transform",
+          }}
         >
           <b.Icon size={b.size} />
         </div>

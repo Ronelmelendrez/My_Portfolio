@@ -7,23 +7,23 @@
       // wrong theme. ThemeProvider reads/writes this same key.
       (function () {
         try {
-          var saved = localStorage.getItem('theme');
+          var saved = localStorage.getItem("theme");
           var theme =
-            saved === 'light' || saved === 'dark'
+            saved === "light" || saved === "dark"
               ? saved
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
           var themeColor = document.querySelector('meta[name="theme-color"]');
           if (themeColor) {
             themeColor.setAttribute(
-              'content',
-              theme === 'light' ? '#edf3fb' : '#0f172a',
+              "content",
+              theme === "light" ? "#edf3fb" : "#0f172a",
             );
           }
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       })();
     </script>
@@ -39,9 +39,9 @@
         justify-content: center;
         gap: 18px;
         background: #0f172a;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
       }
-      html[data-theme='light'] .boot-splash {
+      html[data-theme="light"] .boot-splash {
         background: #edf3fb;
       }
       .boot-brand {
@@ -50,15 +50,15 @@
         letter-spacing: -0.02em;
         color: #ffffff;
       }
-      html[data-theme='light'] .boot-brand {
+      html[data-theme="light"] .boot-brand {
         color: #050505;
       }
       .boot-brand .b-l,
       .boot-brand .b-r {
         color: #3b82f6;
       }
-      html[data-theme='light'] .boot-brand .b-l,
-      html[data-theme='light'] .boot-brand .b-r {
+      html[data-theme="light"] .boot-brand .b-l,
+      html[data-theme="light"] .boot-brand .b-r {
         color: #1d4ed8;
       }
       .boot-bar {
@@ -76,7 +76,7 @@
         background: linear-gradient(90deg, #3b82f6, #06b6d4);
         animation: boot-slide 1.1s ease-in-out infinite;
       }
-      html[data-theme='light'] .boot-bar i {
+      html[data-theme="light"] .boot-bar i {
         background: linear-gradient(90deg, #1d4ed8, #0e7490);
       }
       @keyframes boot-slide {
@@ -101,38 +101,83 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0F172A" />
     <link rel="canonical" href="https://ronelmelendrez.vercel.app/" />
-    <meta name="google-site-verification" content="U6oCfZvI7o_mK5Tctx9jqJt1S1uFHOv7JWLuI80C2VY" />
+    <meta
+      name="google-site-verification"
+      content="U6oCfZvI7o_mK5Tctx9jqJt1S1uFHOv7JWLuI80C2VY"
+    />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ronel Melendrez" />
-    <meta property="og:title" content="Ronel Melendrez — Full-Stack Developer" />
-    <meta property="og:description" content="Full-stack developer building fast, reliable web systems from database schema to pixel. See skills, certificates, projects, and services." />
+    <meta
+      property="og:title"
+      content="Ronel Melendrez — Full-Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Full-stack developer building fast, reliable web systems from database schema to pixel. See skills, certificates, projects, and services."
+    />
     <meta property="og:url" content="https://ronelmelendrez.vercel.app/" />
-    <meta property="og:image" content="https://ronelmelendrez.vercel.app/og-image.png" />
+    <meta
+      property="og:image"
+      content="https://ronelmelendrez.vercel.app/og-image.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ronel Melendrez — Building software that ships without drama." />
+    <meta
+      property="og:image:alt"
+      content="Ronel Melendrez — Building software that ships without drama."
+    />
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ronel Melendrez — Full-Stack Developer" />
-    <meta name="twitter:description" content="Full-stack developer building fast, reliable web systems from database schema to pixel." />
-    <meta name="twitter:image" content="https://ronelmelendrez.vercel.app/og-image.png" />
+    <meta
+      name="twitter:title"
+      content="Ronel Melendrez — Full-Stack Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Full-stack developer building fast, reliable web systems from database schema to pixel."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ronelmelendrez.vercel.app/og-image.png"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Ronel, a full stack developer building scalable web systems." />
+    <meta
+      name="description"
+      content="Portfolio of Ronel, a full stack developer building scalable web systems."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
     <title>Ronel Melendrez — Portfolio</title>
   </head>
   <body>
     <div id="root">
       <div class="boot-splash" role="status" aria-label="Loading">
-        <div class="boot-brand"><span class="b-l">&lt;</span>Ronel<span class="b-r">/&gt;</span></div>
+        <div class="boot-brand">
+          <span class="b-l">&lt;</span>Ronel<span class="b-r">/&gt;</span>
+        </div>
         <div class="boot-bar"><i></i></div>
       </div>
       <noscript>
         <style>
-          .boot-splash { display: none; }
+          .boot-splash {
+            display: none;
+          }
           .boot-nojs {
             position: fixed;
             inset: 0;
@@ -146,7 +191,9 @@
             padding: 24px;
           }
         </style>
-        <div class="boot-nojs">This site requires JavaScript. Please enable it to continue.</div>
+        <div class="boot-nojs">
+          This site requires JavaScript. Please enable it to continue.
+        </div>
       </noscript>
     </div>
     <script type="module" src="/src/main.tsx"></script>

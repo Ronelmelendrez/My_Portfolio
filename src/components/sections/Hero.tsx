@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion';
-import Ballpit from '../Ballpit';
-import Container from '../common/Container';
-import { Button } from '@/components/ui/Button';
-import Counter from '../common/Counter';
-import TypedCode from './TypedCode';
+import { motion } from "framer-motion";
+import Ballpit from "../Ballpit";
+import Container from "../common/Container";
+import { Button } from "@/components/ui/Button";
+import Counter from "../common/Counter";
+import TypedCode from "./TypedCode";
 
 export default function Hero() {
   return (
@@ -13,7 +13,7 @@ export default function Hero() {
     >
       <div className="absolute inset-0 opacity-[0.1] sm:opacity-[0.14]">
         <Ballpit
-          count={100}
+          count={60}
           gravity={0.01}
           friction={0.9975}
           wallBounce={0.95}
@@ -24,7 +24,10 @@ export default function Hero() {
         <div className="hero-copy">
           <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-success">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-success"
+                aria-hidden="true"
+              />
               Available for new projects
             </span>
           </div>
@@ -36,8 +39,8 @@ export default function Hero() {
           </h1>
 
           <p className="text-dim mb-6 max-w-[500px] text-base leading-[1.7] sm:text-[17px]">
-            I turn ambiguous product ideas into fast, reliable systems — from the database schema to
-            the final pixel.
+            I turn ambiguous product ideas into fast, reliable systems — from
+            the database schema to the final pixel.
           </p>
 
           <div className="mb-8 flex flex-wrap items-center gap-3">
@@ -51,16 +54,31 @@ export default function Hero() {
 
           <div className="grid max-w-[500px] grid-cols-3 gap-3 border-t border-border pt-5 sm:gap-6">
             <div className="min-w-0">
-              <Counter target={2} className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]" />
-              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">Years experience</span>
+              <Counter
+                target={2}
+                className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]"
+              />
+              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">
+                Years experience
+              </span>
             </div>
             <div className="min-w-0">
-              <Counter target={8} className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]" />
-              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">Projects shipped</span>
+              <Counter
+                target={8}
+                className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]"
+              />
+              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">
+                Projects shipped
+              </span>
             </div>
             <div className="min-w-0">
-              <Counter target={5} className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]" />
-              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">Happy clients</span>
+              <Counter
+                target={5}
+                className="font-display block text-[26px] font-semibold leading-none sm:text-[30px]"
+              />
+              <span className="text-dim mt-2 block text-[11px] leading-snug sm:text-xs">
+                Happy clients
+              </span>
             </div>
           </div>
         </div>
@@ -72,9 +90,18 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
         >
           <div className="editor-bar">
-            <div className="h-[11px] w-[11px] rounded-full" style={{ background: '#ff5f56' }} />
-            <div className="h-[11px] w-[11px] rounded-full" style={{ background: '#ffbd2e' }} />
-            <div className="h-[11px] w-[11px] rounded-full" style={{ background: '#27c93f' }} />
+            <div
+              className="h-[11px] w-[11px] rounded-full"
+              style={{ background: "#ff5f56" }}
+            />
+            <div
+              className="h-[11px] w-[11px] rounded-full"
+              style={{ background: "#ffbd2e" }}
+            />
+            <div
+              className="h-[11px] w-[11px] rounded-full"
+              style={{ background: "#27c93f" }}
+            />
             <span className="editor-tab">developer.ts</span>
           </div>
           <TypedCode />
