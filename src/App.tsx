@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useLayoutEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import ScrollToTop from "./components/layout/ScrollToTop";
@@ -15,6 +15,10 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
+  useLayoutEffect(() => {
+    document.getElementById("lcp-shell")?.remove();
+  }, []);
+
   return (
     <>
       <ScrollProgress />
