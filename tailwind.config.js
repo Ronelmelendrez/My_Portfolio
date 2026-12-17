@@ -21,7 +21,7 @@ export default {
         success: 'rgb(var(--green-rgb) / <alpha-value>)',
         electric: 'rgb(var(--blue-rgb) / <alpha-value>)',
         'electric-light': '#2563EB',
-        graytext: '#64748B',
+        graytext: 'var(--text-dim)',
         surfacegray: '#F8FAFC',
 
         background: 'var(--background)',

@@ -72,35 +72,56 @@
 html[data-theme='light'] {
   color-scheme: light;
 
-  --bg: var(--gray);
+  --bg: #edf3fb;
   --bg-elev: var(--white);
-  --text: #0f172a;
-  --text-dim: #52627a;
-  --border-dark: rgba(15, 23, 42, 0.12);
-  --surface: rgba(255, 255, 255, 0.78);
-  --grid-line: rgba(15, 23, 42, 0.05);
+  --text: #050505;
+  --text-dim: #334155;
+  --border-dark: rgba(15, 23, 42, 0.16);
+  --surface: rgba(255, 255, 255, 0.92);
+  --grid-line: rgba(15, 23, 42, 0.065);
 
   /* Darkened accents: the dark-theme blues/cyans only reach ~2.5:1 on white,
      so every accent (text, gradients, focus rings, borders) shifts one step
      down the same hue family to clear WCAG AA. */
-  --blue: #2563eb;
+  --blue: #1d4ed8;
   --cyan: #0e7490;
-  --amber: #b45309;
-  --blue-rgb: 37 99 235;
+  --amber: #a16207;
+  --blue-rgb: 29 78 216;
   --cyan-rgb: 14 116 144;
-  --amber-rgb: 180 83 9;
-  --green: #16a34a;
-  --green-rgb: 22 163 74;
-  --brand-white: #0f172a;
+  --amber-rgb: 161 98 7;
+  --green: #15803d;
+  --green-rgb: 21 128 61;
+  --brand-white: #050505;
 
   /* Softer chrome + real elevation: surfaces sit on a near-white page, so
      they need a tint of their own and a shadow instead of dark overlays. */
-  --chrome: rgba(15, 23, 42, 0.05);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 36px -24px rgba(15, 23, 42, 0.35);
-  --shadow-panel: 0 24px 48px -24px rgba(15, 23, 42, 0.28);
+  --chrome: rgba(15, 23, 42, 0.065);
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 18px 36px -24px rgba(15, 23, 42, 0.42);
+  --shadow-panel: 0 24px 48px -24px rgba(15, 23, 42, 0.34);
 
   --tok-key: #7c3aed;
   --tok-var: #0369a1;
+}
+
+html[data-theme='light'] body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgb(var(--blue-rgb) / 0.07), transparent 30%),
+    radial-gradient(circle at 88% 24%, rgb(var(--cyan-rgb) / 0.06), transparent 28%);
+  background-attachment: fixed;
+}
+
+html[data-theme='light'] .nav-blur {
+  background: rgb(237 243 251 / 0.88);
+}
+
+html[data-theme='light'] .btn-primary {
+  box-shadow: 0 8px 22px -8px rgb(var(--blue-rgb) / 0.48);
+}
+
+html[data-theme='light'] .btn-primary:hover {
+  box-shadow: 0 12px 28px -8px rgb(var(--blue-rgb) / 0.58);
 }
 
 html {

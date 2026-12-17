@@ -27,6 +27,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     // stylesheet can never drift apart (index.html sets it pre-paint too).
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(STORAGE_KEY, theme);
+
+    const themeColor = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    themeColor?.setAttribute(
+      "content",
+      theme === "light" ? "#edf3fb" : "#0f172a",
+    );
   }, [theme]);
 
   const toggleTheme = () => {
