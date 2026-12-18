@@ -801,7 +801,7 @@ body {
     justify-content: center;
   }
 
-  /* contact — info rows + form card in system tokens */
+  /* contact — info cards in system tokens (banner styles below) */
   .contact-info {
     display: flex;
     align-items: center;
@@ -835,14 +835,119 @@ body {
     align-items: center;
     justify-content: center;
   }
-  .contact-form-card {
-    border: 1px solid var(--border-dark);
-    border-radius: 20px;
-    padding: 28px;
-    background: var(--surface);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow: var(--shadow-card);
+  /* contact — navy CTA banner (headline left, chevrons right) + info cards.
+     The banner stays dark navy in both themes, like the reference. */
+  .contact-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+    padding: clamp(38px, 6vw, 64px);
+    background:
+      radial-gradient(640px 320px at 88% -20%, rgb(var(--cyan-rgb) / 0.28), transparent 62%),
+      radial-gradient(520px 300px at -10% 115%, rgb(var(--blue-rgb) / 0.32), transparent 60%),
+      linear-gradient(115deg, #071224 0%, #0a2244 48%, #0d3568 100%);
+    box-shadow: var(--shadow-panel);
+    color: #ffffff;
+  }
+  .contact-shape {
+    position: absolute;
+    top: 50%;
+    right: -14%;
+    width: 58%;
+    height: 190%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    clip-path: polygon(58% 0, 100% 0, 100% 100%, 58% 100%, 86% 50%);
+  }
+  .contact-shape-1 {
+    background: linear-gradient(120deg, rgb(var(--cyan-rgb) / 0.22), rgb(var(--blue-rgb) / 0.1));
+    right: -4%;
+  }
+  .contact-shape-2 {
+    background: linear-gradient(120deg, rgb(var(--blue-rgb) / 0.2), rgb(var(--cyan-rgb) / 0.06));
+    right: -13%;
+  }
+  .contact-shape-3 {
+    background: linear-gradient(120deg, rgb(var(--cyan-rgb) / 0.13), transparent);
+    right: -22%;
+  }
+  .contact-banner-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+  }
+  .contact-banner-accent {
+    color: #4cc3ff;
+  }
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: linear-gradient(135deg, #0b63e5, #0ea5e9);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow:
+      0 10px 28px -8px rgb(var(--blue-rgb) / 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+  }
+  .contact-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow:
+      0 16px 34px -8px rgb(var(--blue-rgb) / 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .contact-cta:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .contact-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "JetBrains Mono", monospace;
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .contact-cta-ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  .contact-cta-ghost:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+  @media (max-width: 767px) {
+    .contact-shape {
+      width: 85%;
+      right: -38%;
+      opacity: 0.7;
+    }
+    .contact-shape-2 {
+      right: -52%;
+    }
+    .contact-shape-3 {
+      right: -66%;
+    }
   }
 
   /* project cards — large preview with an overlapping info panel */
@@ -1141,9 +1246,6 @@ body {
   }
   .testi-shell {
     padding: 28px 20px 22px;
-  }
-  .contact-form-card {
-    padding: 20px 18px;
   }
   .contact-info {
     padding: 14px 16px;
