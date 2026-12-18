@@ -1,6 +1,7 @@
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import Reveal from '../common/Reveal';
 import Container from '../common/Container';
+import { Button } from '@/components/ui/Button';
 
 export const CONTACT_EMAIL = 'ronelmelendrez01@gmail.com';
 const CONTACT_PHONE_DISPLAY = '0998 488 3647';
@@ -67,14 +68,12 @@ export default function Contact() {
                 message and reply directly from my inbox.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={MAILTO_HREF} className="contact-cta">
-                  <FiMail size={16} aria-hidden />
-                  Send me a message
-                </a>
-                <a href={CONTACT_PHONE_HREF} className="contact-cta-ghost">
-                  <FiPhone size={15} aria-hidden />
-                  {CONTACT_PHONE_DISPLAY}
-                </a>
+                <Button asChild size="lg">
+                  <a href={MAILTO_HREF}>
+                    <FiMail size={16} aria-hidden />
+                    Send me a message
+                  </a>
+                </Button>
               </div>
             </div>
           </div>

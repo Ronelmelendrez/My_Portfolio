@@ -880,62 +880,6 @@ body {
   .contact-banner-accent {
     color: #4cc3ff;
   }
-  .contact-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 14px 30px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    background: linear-gradient(135deg, #0b63e5, #0ea5e9);
-    color: #ffffff;
-    font-size: 14.5px;
-    font-weight: 600;
-    box-shadow:
-      0 10px 28px -8px rgb(var(--blue-rgb) / 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      filter 0.2s ease;
-  }
-  .contact-cta:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
-    box-shadow:
-      0 16px 34px -8px rgb(var(--blue-rgb) / 0.75),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  }
-  .contact-cta:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-  }
-  .contact-cta-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 500;
-    font-family: "JetBrains Mono", monospace;
-    transition:
-      transform 0.2s ease,
-      background 0.2s ease,
-      border-color 0.2s ease;
-  }
-  .contact-cta-ghost:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.6);
-  }
-  .contact-cta-ghost:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-  }
   @media (max-width: 767px) {
     .contact-shape {
       width: 85%;
