@@ -1,7 +1,6 @@
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import Reveal from '../common/Reveal';
 import Container from '../common/Container';
-import SocialLinks from '../common/SocialLinks';
 
 export const CONTACT_EMAIL = 'ronelmelendrez01@gmail.com';
 const CONTACT_PHONE_DISPLAY = '0998 488 3647';
@@ -42,7 +41,7 @@ const infoItems = [
 /**
  * Contact section: a full-width navy CTA banner (headline left, geometric
  * chevron shapes right) whose button opens a prefilled mailto to Gmail,
- * followed by tappable contact cards and social links.
+ * followed by tappable contact cards.
  */
 export default function Contact() {
   return (
@@ -107,13 +106,6 @@ export default function Contact() {
                 </div>
               );
             })}
-          </div>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-dim">
-              Elsewhere
-            </span>
-            <SocialLinks />
           </div>
         </Reveal>
       </Container>

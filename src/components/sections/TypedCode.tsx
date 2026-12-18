@@ -25,7 +25,7 @@ const CODE_LINES: Token[][] = [
   [
     ['tok-fn', '  status'],
     ['tok-punc', ': '],
-    ['tok-str', '"Fresh Graduate"'],
+    ['tok-str', '"IT Student"'],
     ['tok-punc', ','],
   ],
   [
