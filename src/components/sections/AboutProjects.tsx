@@ -26,7 +26,7 @@ export default function AboutProjects() {
           />
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2">
           {FEATURED_PROJECTS.map((title, index) => {
             const project = findProjectBySlug(projectSlug({ title }));
             if (!project) return null;
@@ -67,7 +67,7 @@ export default function AboutProjects() {
                     <h3 className="font-display mt-4 text-xl font-semibold leading-tight tracking-tight">
                       {project.title}
                     </h3>
-                    <p className="text-dim mt-3 text-sm leading-relaxed">
+                    <p className="text-dim mt-2 line-clamp-3 text-sm leading-relaxed">
                       {project.description}
                     </p>
 
@@ -78,7 +78,7 @@ export default function AboutProjects() {
                     )}
 
                     {project.features && (
-                      <ul className="mt-4 space-y-2">
+                      <ul className="mt-4 space-y-2 pb-5">
                         {project.features.slice(0, 3).map((feature) => (
                           <li
                             key={feature}
@@ -91,8 +91,8 @@ export default function AboutProjects() {
                       </ul>
                     )}
 
-                    <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
-                      <p className="text-dim min-w-0 flex-1 truncate font-mono text-[11px]">
+                    <div className="mt-auto flex flex-col items-start gap-2 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                      <p className="text-dim w-full min-w-0 truncate font-mono text-[11px] sm:w-auto sm:flex-1">
                         {project.tech.join(" · ")}
                       </p>
                       <Button

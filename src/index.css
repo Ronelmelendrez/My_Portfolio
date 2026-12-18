@@ -1200,4 +1200,16 @@ body {
   .stat-card {
     padding: 18px;
   }
+  /* project cards: reclaim width + allow long category tags to wrap */
+  .project-panel {
+    margin: -40px 10px 0;
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .project-media {
+    border-radius: 16px;
+  }
+  .project-tag {
+    white-space: normal;
+  }
 }
