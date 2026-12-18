@@ -9,6 +9,7 @@ import RouteLoader from "./components/common/RouteLoader";
 import Home from "./pages/Home";
 
 const Projects = lazy(() => import("./pages/Projects"));
+const About = lazy(() => import("./pages/About"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));
@@ -32,6 +33,7 @@ function App() {
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/contact" element={<Contact />} />

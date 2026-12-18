@@ -285,5 +285,25 @@ export const projects: Project[] = [
     role: 'Full Stack Developer',
     year: '2026',
     status: 'Live',
-  }
+  },
+  {
+    title: 'Fish Freshness Detection',
+    category: 'AI · Computer Vision',
+    description:
+      'A computer vision project that analyzes fish freshness through eye clarity and skin texture.',
+    tech: ['Python', 'YOLO11', 'TensorFlow Lite', 'Android'],
+    gradient: '135deg, #0369A1, #0F766E',
+    liveUrl: '#',
+    githubUrl: '#',
+    longDescription:
+      'Fish Freshness Detection is a computer vision project designed to assess fish freshness by analyzing visual indicators such as eye clarity and skin texture. The project explores YOLO11 and TensorFlow Lite for mobile-oriented inference and Android deployment.',
+    features: [
+      'Visual assessment of eye clarity',
+      'Skin texture analysis',
+      'YOLO11-based computer vision workflow',
+      'TensorFlow Lite model deployment for Android',
+    ],
+    role: 'AI / Mobile Developer',
+    status: 'Project',
+  },
 ];

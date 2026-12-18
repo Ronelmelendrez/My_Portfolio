@@ -1,6 +1,6 @@
-import React from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import React from "react";
+import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -10,29 +10,29 @@ import {
   FiGithub,
   FiTag,
   FiUser,
-} from 'react-icons/fi';
-import usePageMeta from '../hooks/usePageMeta';
-import Container from '../components/common/Container';
-import ImageSlider from '../components/common/ImageSlider';
-import Reveal from '../components/common/Reveal';
-import { Button } from '@/components/ui/Button';
+} from "react-icons/fi";
+import usePageMeta from "../hooks/usePageMeta";
+import Container from "../components/common/Container";
+import ImageSlider from "../components/common/ImageSlider";
+import Reveal from "../components/common/Reveal";
+import { Button } from "@/components/ui/Button";
 import {
   findProjectBySlug,
   projectSlug,
   projects,
   type Project,
-} from '@/data/projects';
+} from "@/data/projects";
 
-const isUsableUrl = (url?: string) => !!url && url !== '#';
+const isUsableUrl = (url?: string) => !!url && url !== "#";
 
 const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = findProjectBySlug(slug);
 
   usePageMeta(
-    project?.title ?? 'Project Not Found',
+    project?.title ?? "Project Not Found",
     project?.description ??
-      'The project you are looking for does not exist or has moved.',
+      "The project you are looking for does not exist or has moved.",
   );
 
   if (!project) {
@@ -52,8 +52,8 @@ const ProjectDetailPage: React.FC = () => {
               This project doesn’t exist.
             </h1>
             <p className="text-dim mx-auto mt-4 max-w-md leading-relaxed">
-              The page you’re looking for may have moved — browse the full
-              list of projects instead.
+              The page you’re looking for may have moved — browse the full list
+              of projects instead.
             </p>
             <div className="mt-8">
               <Button asChild>
@@ -77,27 +77,33 @@ const ProjectDetailPage: React.FC = () => {
     icon?: React.ReactNode;
   }> = [
     ...(project.category
-      ? [{ label: 'Category', value: project.category, icon: <FiTag size={13} /> }]
+      ? [
+          {
+            label: "Category",
+            value: project.category,
+            icon: <FiTag size={13} />,
+          },
+        ]
       : []),
     ...(project.role
-      ? [{ label: 'Role', value: project.role, icon: <FiUser size={13} /> }]
+      ? [{ label: "Role", value: project.role, icon: <FiUser size={13} /> }]
       : []),
     ...(project.year
-      ? [{ label: 'Year', value: project.year, icon: <FiCalendar size={13} /> }]
+      ? [{ label: "Year", value: project.year, icon: <FiCalendar size={13} /> }]
       : []),
     ...(project.status
       ? [
           {
-            label: 'Status',
+            label: "Status",
             value: (
               <span className="inline-flex items-center gap-2">
                 <i
                   className="h-[7px] w-[7px] rounded-full"
                   style={{
                     background:
-                      project.status.toLowerCase() === 'live'
-                        ? 'var(--green)'
-                        : 'var(--amber)',
+                      project.status.toLowerCase() === "live"
+                        ? "var(--green)"
+                        : "var(--amber)",
                   }}
                 />
                 {project.status}
@@ -118,14 +124,14 @@ const ProjectDetailPage: React.FC = () => {
       <section className="pb-24 pt-10 md:pt-14">
         <Container>
           <Reveal>
-            <Link
-              to="/projects"
-              className="text-dim inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-cyan"
-            >
-              <FiArrowLeft size={14} aria-hidden /> All projects
-            </Link>
+            <Button asChild variant="outline" size="sm" className="mb-8">
+              <Link to="/projects">
+                <FiArrowLeft size={14} aria-hidden />
+                All Projects
+              </Link>
+            </Button>
 
-            <header className="mt-8 max-w-3xl">
+            <header className="max-w-3xl">
               {project.category && (
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-cyan">
                   {project.category}
@@ -176,11 +182,19 @@ const ProjectDetailPage: React.FC = () => {
                   </h2>
                   <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {project.features.map((feature) => (
-                      <li key={feature} className="surface flex items-start gap-3 rounded-xl p-4">
-                        <span className="skill-card-icon !h-7 !w-7 shrink-0 !rounded-[8px]" aria-hidden>
+                      <li
+                        key={feature}
+                        className="surface flex items-start gap-3 rounded-xl p-4"
+                      >
+                        <span
+                          className="skill-card-icon !h-7 !w-7 shrink-0 !rounded-[8px]"
+                          aria-hidden
+                        >
                           <FiCheck size={14} />
                         </span>
-                        <span className="text-[13.5px] leading-relaxed">{feature}</span>
+                        <span className="text-[13.5px] leading-relaxed">
+                          {feature}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -220,18 +234,27 @@ const ProjectDetailPage: React.FC = () => {
                   </div>
                 </div>
 
-                {(isUsableUrl(project.liveUrl) || isUsableUrl(project.githubUrl)) && (
+                {(isUsableUrl(project.liveUrl) ||
+                  isUsableUrl(project.githubUrl)) && (
                   <div className="mt-7 flex flex-col gap-3 border-t border-border pt-6">
                     {isUsableUrl(project.liveUrl) && (
                       <Button asChild className="w-full">
-                        <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           <FiExternalLink size={15} /> Live Demo
                         </a>
                       </Button>
                     )}
                     {isUsableUrl(project.githubUrl) && (
                       <Button asChild variant="outline" className="w-full">
-                        <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           <FiGithub size={15} /> Source Code
                         </a>
                       </Button>

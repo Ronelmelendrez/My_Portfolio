@@ -5,13 +5,13 @@ import Container from "../common/Container";
 import { Button } from "@/components/ui/Button";
 
 const NAV_ITEMS = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#certificates", label: "Certificates" },
-  { href: "#projects", label: "Projects" },
-  { href: "#services", label: "Services" },
-  { href: "#library", label: "Library" },
-  { href: "#contact", label: "Contact" },
+  { href: "#about", label: "About", route: false },
+  { href: "#skills", label: "Skills", route: false },
+  { href: "#certificates", label: "Certificates", route: false },
+  { href: "#projects", label: "Projects", route: false },
+  { href: "#services", label: "Services", route: false },
+  { href: "#library", label: "Library", route: false },
+  { href: "#contact", label: "Contact", route: false },
 ];
 
 interface NavbarProps {
@@ -68,7 +68,9 @@ export default function Navbar({
           }}
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.href.slice(1);
+            const isActive = item.route
+              ? pathname === item.href
+              : activeSection === item.href.slice(1);
             return (
               <a
                 key={item.href}
@@ -76,10 +78,16 @@ export default function Navbar({
                 onClick={(e) => {
                   e.preventDefault();
                   setOpen(false);
-                  goTo(item.href);
+                  if (item.route) {
+                    navigate(item.href);
+                  } else {
+                    goTo(item.href);
+                  }
                 }}
                 className={`nav-link ${isActive ? "active" : ""}`}
-                aria-current={isActive ? "location" : undefined}
+                aria-current={
+                  isActive ? (item.route ? "page" : "location") : undefined
+                }
               >
                 {item.label}
               </a>
